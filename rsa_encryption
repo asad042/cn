@@ -1,0 +1,85 @@
+#include<stdio.h>
+#include<string.h>
+
+long long p,q,n,phi,e,d;
+
+int prime(int x)
+{
+    for(int i=2;i<x;i++)
+        if(x%i==0) return 0;
+
+    return 1;
+}
+
+long long gcd(long long a,long long b)
+{
+    while(b)
+    {
+        long long t=b;
+        b=a%b;
+        a=t;
+    }
+
+    return a;
+}
+
+long long mod(long long a,long long b,long long m)
+{
+    long long r=1;
+
+    while(b--)
+        r=(r*a)%m;
+
+    return r;
+}
+
+int main()
+{
+    char msg[100], enc[100], dec[100];
+
+    printf("Enter first Prime Numbers : ");
+    scanf("%lld",&p);
+
+    printf("Enter Another Prime Numbers : ");
+    scanf("%lld",&q);
+
+    if(!prime(p) || !prime(q) || p==q)
+    {
+        printf("Wrong Input\n");
+        return 0;
+    }
+
+    getchar();
+
+    printf("Enter Message : ");
+    fgets(msg,100,stdin);
+
+    n = p*q;
+
+    phi = (p-1)*(q-1);
+
+    for(e=2; e<phi; e++)
+        if(gcd(e,phi)==1) break;
+
+    for(d=2; d<phi; d++)
+        if((d*e)%phi==1) break;
+
+    for(int i=0; msg[i]!='\0' && msg[i]!='\n'; i++)
+        enc[i]=mod(msg[i],e,n);
+
+    enc[strlen(msg)-1]='\0';
+
+    printf("\nEncrypted Message :\n");
+
+    for(int i=0; enc[i]!='\0'; i++)
+        printf("%d ",enc[i]);
+
+    for(int i=0; enc[i]!='\0'; i++)
+        dec[i]=mod(enc[i],d,n);
+
+    dec[strlen(msg)-1]='\0';
+
+    printf("\n\nDecrypted Message :\n%s\n",dec);
+
+    return 0;
+}
